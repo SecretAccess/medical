@@ -17,34 +17,22 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      overflow: hidden;
     }
 
-    /* ── ヘッダー ── */
     .header {
       width: 100%;
       background: #1a6b3c;
-      padding: 0 20px;
       height: 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 0 20px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
-    .header-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: 1px;
-    }
+    .header-title { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: 1px; }
     .header-title span { color: #a8e6c0; }
-    .header-time {
-      font-size: 13px;
-      color: rgba(255,255,255,0.7);
-      font-variant-numeric: tabular-nums;
-    }
+    .header-time { font-size: 13px; color: rgba(255,255,255,0.7); }
 
-    /* ── メインエリア ── */
     .main {
       flex: 1;
       width: 100%;
@@ -52,36 +40,32 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 32px 24px;
-      gap: 28px;
+      padding: 32px 24px 48px;
+      gap: 24px;
     }
 
-    /* 聴診器イラスト */
+    /* 聴診器 */
     .stethoscope-wrap {
       position: relative;
-      width: 200px;
-      height: 200px;
+      width: 180px;
+      height: 180px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .stethoscope-emoji {
-      font-size: 120px;
+      font-size: 110px;
       line-height: 1;
-      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.15));
-      transition: transform 0.1s;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.12));
       user-select: none;
+      transition: transform 0.08s;
     }
-    .stethoscope-emoji.beat {
-      animation: stethoBeat 0.12s ease;
-    }
+    .stethoscope-emoji.beat { animation: stethoBeat 0.15s ease; }
     @keyframes stethoBeat {
       0%   { transform: scale(1); }
-      50%  { transform: scale(1.12); }
+      40%  { transform: scale(1.15); }
       100% { transform: scale(1); }
     }
-
-    /* 心臓波紋 */
     .heart-ripple {
       position: absolute;
       width: 80px; height: 80px;
@@ -92,12 +76,10 @@
       opacity: 0;
       pointer-events: none;
     }
-    .heart-ripple.fire {
-      animation: heartRipple 0.6s ease-out forwards;
-    }
+    .heart-ripple.fire { animation: heartRipple 0.7s ease-out forwards; }
     @keyframes heartRipple {
       0%   { transform: translate(-50%,-50%) scale(0.5); opacity: 0.8; }
-      100% { transform: translate(-50%,-50%) scale(2.5); opacity: 0; }
+      100% { transform: translate(-50%,-50%) scale(2.8); opacity: 0; }
     }
 
     /* 状態カード */
@@ -111,54 +93,37 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
-
-    /* BPM表示 */
-    .bpm-row {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-    }
+    .bpm-row { display: flex; align-items: baseline; gap: 6px; }
     .bpm-num {
       font-size: 64px;
       font-weight: 900;
       color: #1a6b3c;
       font-variant-numeric: tabular-nums;
       letter-spacing: -2px;
-      transition: color 0.3s;
       line-height: 1;
+      transition: color 0.3s;
     }
     .bpm-num.fast { color: #e74c3c; }
     .bpm-num.slow { color: #3498db; }
-    .bpm-unit {
-      font-size: 18px;
-      color: #aaa;
-      font-weight: 600;
-    }
+    .bpm-unit { font-size: 18px; color: #aaa; font-weight: 600; }
 
-    /* 心電図ライン */
+    /* ECG */
     .ecg-wrap {
       width: 100%;
-      height: 60px;
+      height: 56px;
+      background: #f8fff8;
+      border-radius: 8px;
       overflow: hidden;
-      position: relative;
+      border: 1px solid #e0f0e8;
     }
-    canvas#ecgCanvas {
-      width: 100%;
-      height: 60px;
-    }
+    #ecgCanvas { width: 100%; height: 56px; display: block; }
 
-    /* ステータステキスト */
-    .status-text {
-      font-size: 16px;
-      font-weight: 700;
-      color: #555;
-      text-align: center;
-    }
+    .status-text { font-size: 16px; font-weight: 700; color: #555; text-align: center; }
     .status-badge {
       display: inline-block;
-      padding: 4px 16px;
+      padding: 4px 18px;
       border-radius: 50px;
       font-size: 13px;
       font-weight: 700;
@@ -169,46 +134,58 @@
     .status-badge.slow { background: #eaf4fb; color: #3498db; }
     .status-badge.idle { background: #f0f0f0; color: #aaa; }
 
-    /* 使い方カード */
+    /* センサー */
+    .sensor-wrap {
+      width: 100%;
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border: 1px solid #e8e8e8;
+    }
+    .sensor-row { display: flex; align-items: center; gap: 10px; }
+    .sensor-label { font-size: 11px; color: #bbb; font-weight: 700; letter-spacing: 1px; width: 52px; }
+    .sensor-bar {
+      flex: 1; height: 6px;
+      background: #e8e8e8; border-radius: 3px; overflow: hidden;
+    }
+    .sensor-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #27ae60, #f39c12, #e74c3c);
+      border-radius: 3px;
+      transition: width 0.15s;
+      width: 0%;
+    }
+    .dark-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #ddd;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .dark-dot.active { background: #e74c3c; box-shadow: 0 0 6px rgba(231,76,60,0.6); }
+
+    /* 使い方 */
     .how-card {
       width: 100%;
       background: #fff;
       border-radius: 16px;
-      padding: 20px 24px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      padding: 18px 22px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
       border: 1px solid #e8e8e8;
     }
-    .how-title {
-      font-size: 12px;
-      color: #bbb;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    .how-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .how-step {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 14px;
-      color: #555;
-    }
-    .how-step-num {
-      width: 28px; height: 28px;
-      background: #1a6b3c;
-      color: #fff;
+    .how-title { font-size: 11px; color: #bbb; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+    .how-steps { display: flex; flex-direction: column; gap: 10px; }
+    .how-step { display: flex; align-items: center; gap: 12px; font-size: 14px; color: #555; }
+    .how-num {
+      width: 26px; height: 26px;
+      background: #1a6b3c; color: #fff;
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 800;
-      flex-shrink: 0;
+      font-size: 12px; font-weight: 800; flex-shrink: 0;
     }
 
-    /* カメラ起動ボタン */
+    /* ボタン */
     .start-btn {
       width: 100%;
       background: linear-gradient(135deg, #1a6b3c, #27ae60);
@@ -221,45 +198,17 @@
       cursor: pointer;
       letter-spacing: 1px;
       box-shadow: 0 6px 20px rgba(26,107,60,0.35);
-      transition: transform 0.1s;
+      transition: transform 0.1s, opacity 0.2s;
+      -webkit-tap-highlight-color: transparent;
     }
     .start-btn:active { transform: scale(0.97); }
-    .start-btn:disabled {
-      background: #ccc;
-      box-shadow: none;
-      cursor: default;
+    .start-btn.running {
+      background: linear-gradient(135deg, #27ae60, #2ecc71);
+      opacity: 0.8;
     }
 
-    /* センサー中インジケーター */
-    .sensor-bar-wrap {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .sensor-label { font-size: 11px; color: #bbb; font-weight: 700; letter-spacing: 1px; width: 52px; }
-    .sensor-bar {
-      flex: 1; height: 6px;
-      background: #e8e8e8; border-radius: 3px; overflow: hidden;
-    }
-    .sensor-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #27ae60, #f39c12, #e74c3c);
-      border-radius: 3px;
-      transition: width 0.1s;
-      width: 0%;
-    }
-    .sensor-dark-indicator {
-      font-size: 11px;
-      font-weight: 700;
-      color: #ccc;
-      width: 48px;
-      text-align: right;
-    }
-    .sensor-dark-indicator.active { color: #e74c3c; }
-
+    video { display: none; }
     canvas#diffCanvas { display: none; }
-    video#bgVideo { display: none; }
   </style>
 </head>
 <body>
@@ -271,13 +220,11 @@
 
 <div class="main">
 
-  <!-- 聴診器 -->
   <div class="stethoscope-wrap">
     <div class="heart-ripple" id="heartRipple"></div>
     <div class="stethoscope-emoji" id="stethoscope">🩺</div>
   </div>
 
-  <!-- 状態カード -->
   <div class="status-card">
     <div class="bpm-row">
       <div class="bpm-num" id="bpmNum">--</div>
@@ -290,34 +237,26 @@
     <div class="status-badge idle" id="statusBadge">待機中</div>
   </div>
 
-  <!-- センサーバー -->
-  <div class="sensor-bar-wrap">
-    <div class="sensor-label">SENSOR</div>
-    <div class="sensor-bar"><div class="sensor-fill" id="sensorFill"></div></div>
-    <div class="sensor-dark-indicator" id="darkIndicator">●暗い</div>
-  </div>
-
-  <!-- 使い方 -->
-  <div class="how-card">
-    <div class="how-title">つかいかた</div>
-    <div class="how-steps">
-      <div class="how-step">
-        <div class="how-step-num">1</div>
-        <div>下のボタンでカメラを起動する</div>
+  <div class="sensor-wrap">
+    <div class="sensor-row">
+      <div class="sensor-label">SENSOR</div>
+      <div class="sensor-bar">
+        <div class="sensor-fill" id="sensorFill"></div>
       </div>
-      <div class="how-step">
-        <div class="how-step-num">2</div>
-        <div>カメラに手や体をかざして暗くする</div>
-      </div>
-      <div class="how-step">
-        <div class="how-step-num">3</div>
-        <div>ドクンドクン♪ 心音が聞こえる！</div>
-      </div>
+      <div class="dark-dot" id="darkDot"></div>
     </div>
   </div>
 
-  <!-- 起動ボタン -->
-  <button class="start-btn" id="startBtn" onclick="startCamera()">
+  <div class="how-card">
+    <div class="how-title">つかいかた</div>
+    <div class="how-steps">
+      <div class="how-step"><div class="how-num">1</div><div>下のボタンをタップしてカメラを起動</div></div>
+      <div class="how-step"><div class="how-num">2</div><div>カメラのレンズを手や体でおおって暗くする</div></div>
+      <div class="how-step"><div class="how-num">3</div><div>ドクンドクン♪ 心音が聞こえる！</div></div>
+    </div>
+  </div>
+
+  <button class="start-btn" id="startBtn" onclick="handleStart()">
     📷 カメラを起動する
   </button>
 
@@ -327,285 +266,274 @@
 <canvas id="diffCanvas"></canvas>
 
 <script>
-  let isDark = false;
-  let isBeating = false;
-  let beatInterval = null;
-  let currentBPM = 0;
-  let ecgPoints = [];
-  let ecgAnimFrame = null;
-  let audioCtx = null;
+  // ── 状態 ──
+  let audioCtx    = null;
+  let cameraReady = false;
+  let isDark      = false;
+  let isBeating   = false;
+  let beatTimer   = null;
+  let currentBPM  = 0;
 
-  // 時計
+  // ECG
+  const ECG_LEN   = 150;
+  let ecgPoints   = new Array(ECG_LEN).fill(28);
+  let ecgQueue    = [];
+  let ecgRafId    = null;
+  let ecgTickId   = null;
+
+  // ── 時計 ──
   function updateClock() {
-    const now = new Date();
-    const h = String(now.getHours()).padStart(2,'0');
-    const m = String(now.getMinutes()).padStart(2,'0');
-    document.getElementById('headerTime').textContent = h + ':' + m;
+    const d = new Date();
+    document.getElementById('headerTime').textContent =
+      String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
   }
   updateClock();
   setInterval(updateClock, 10000);
 
-  // AudioContext取得
-  function getAudioCtx() {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    return audioCtx;
-  }
-
-  // ── 心音（ドクン）──
-  function playHeartbeat() {
-    const ctx = getAudioCtx();
-
-    function thump(start, freq, dur, vol) {
-      const osc  = ctx.createOscillator();
-      const gain = ctx.createGain();
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.value = 300;
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, ctx.currentTime + start);
-      osc.frequency.exponentialRampToValueAtTime(freq * 0.3, ctx.currentTime + start + dur);
-      gain.gain.setValueAtTime(0, ctx.currentTime + start);
-      gain.gain.linearRampToValueAtTime(vol, ctx.currentTime + start + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + start + dur);
-      osc.start(ctx.currentTime + start);
-      osc.stop(ctx.currentTime + start + dur + 0.05);
-    }
-
-    // ドク（低め）→ ン（少し高め）
-    thump(0,    80, 0.12, 0.6);   // ドク
-    thump(0.02, 55, 0.18, 0.5);   // 低音の余韻
-    thump(0.15, 65, 0.10, 0.45);  // ン
-    thump(0.17, 48, 0.14, 0.35);  // 余韻
-  }
-
-  // ── 心臓アニメ ──
-  function fireHeartAnim() {
-    const stetho = document.getElementById('stethoscope');
-    const ripple = document.getElementById('heartRipple');
-    stetho.classList.remove('beat');
-    void stetho.offsetWidth;
-    stetho.classList.add('beat');
-    ripple.classList.remove('fire');
-    void ripple.offsetWidth;
-    ripple.classList.add('fire');
-  }
-
-  // ── ECG描画 ──
+  // ── ECG初期化 ──
   function initEcg() {
     const canvas = document.getElementById('ecgCanvas');
-    const wrap   = canvas.parentElement;
-    canvas.width  = wrap.offsetWidth * 2;
-    canvas.height = 120;
+    canvas.width  = canvas.parentElement.offsetWidth * 2;
+    canvas.height = 112;
   }
-
-  function addEcgBeat() {
-    // QRS波形っぽいポイント列を追加
-    const h = 60;
-    ecgPoints.push(
-      { y: h,      d: 8  },
-      { y: h,      d: 4  },
-      { y: h + 15, d: 3  },  // Q
-      { y: h - 50, d: 5  },  // R（ピーク）
-      { y: h + 20, d: 3  },  // S
-      { y: h,      d: 6  },
-      { y: h - 8,  d: 10 },  // T波
-      { y: h,      d: 8  }
-    );
-  }
-
-  let ecgOffset = 0;
-  let ecgDrawPoints = new Array(120).fill(60);
 
   function drawEcg() {
     const canvas = document.getElementById('ecgCanvas');
     const ctx    = canvas.getContext('2d');
-    const W = canvas.width;
-    const H = canvas.height;
-
+    const W = canvas.width, H = canvas.height;
     ctx.clearRect(0, 0, W, H);
 
     // グリッド
     ctx.strokeStyle = 'rgba(26,107,60,0.08)';
     ctx.lineWidth = 1;
-    for (let x = 0; x < W; x += 20) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-    }
-    for (let y = 0; y < H; y += 20) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-    }
+    for (let x = 0; x < W; x += 20) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 20) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
 
     // 波形
     ctx.strokeStyle = '#27ae60';
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth   = 2.5;
     ctx.shadowColor = '#27ae60';
-    ctx.shadowBlur = 6;
+    ctx.shadowBlur  = 5;
     ctx.beginPath();
-    const step = W / ecgDrawPoints.length;
-    ecgDrawPoints.forEach((y, i) => {
-      if (i === 0) ctx.moveTo(i * step, y);
-      else ctx.lineTo(i * step, y);
+    const step = W / ECG_LEN;
+    ecgPoints.forEach((y, i) => {
+      i === 0 ? ctx.moveTo(0, y) : ctx.lineTo(i * step, y);
     });
     ctx.stroke();
     ctx.shadowBlur = 0;
 
-    ecgAnimFrame = requestAnimationFrame(drawEcg);
+    ecgRafId = requestAnimationFrame(drawEcg);
   }
 
-  // ecgDrawPointsをスクロール更新
-  function updateEcgLine(targetY) {
-    ecgDrawPoints.shift();
-    ecgDrawPoints.push(targetY);
+  // ECGスクロール（16ms毎）
+  function startEcgTick() {
+    if (ecgTickId) return;
+    ecgTickId = setInterval(() => {
+      ecgPoints.shift();
+      ecgPoints.push(ecgQueue.length > 0 ? ecgQueue.shift() : 28);
+    }, 16);
   }
 
-  // 心拍に合わせてECGにQRS追加
-  let ecgQueue = [];
   function queueEcgBeat() {
-    // QRS形状
-    const h = 30;
-    const beat = [h, h, h+8, h-28, h+12, h, h-5, h-3, h, h, h, h];
+    const base = 28;
+    const beat = [base, base, base+6, base-30, base+14, base+2, base-4, base-2, base, base, base, base, base, base, base];
     ecgQueue.push(...beat);
   }
 
-  // ECGスクロール
-  setInterval(() => {
-    if (ecgQueue.length > 0) {
-      updateEcgLine(ecgQueue.shift());
-    } else {
-      updateEcgLine(30); // ベースライン
+  // ── AudioContext ── iOSはユーザー操作後に作る
+  function ensureAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     }
-  }, 16);
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  // ── 心音 ──
+  function playHeartbeat() {
+    if (!audioCtx) return;
+    const ctx = audioCtx;
+
+    function thump(startSec, freq, dur, vol) {
+      const osc    = ctx.createOscillator();
+      const gain   = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      filter.type            = 'lowpass';
+      filter.frequency.value = 280;
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + startSec);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.3, ctx.currentTime + startSec + dur);
+      gain.gain.setValueAtTime(0, ctx.currentTime + startSec);
+      gain.gain.linearRampToValueAtTime(vol, ctx.currentTime + startSec + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startSec + dur);
+      osc.start(ctx.currentTime + startSec);
+      osc.stop(ctx.currentTime + startSec + dur + 0.05);
+    }
+
+    thump(0,    80, 0.12, 0.6);
+    thump(0.02, 55, 0.18, 0.5);
+    thump(0.15, 65, 0.10, 0.45);
+    thump(0.17, 48, 0.14, 0.35);
+  }
+
+  // ── アニメ ──
+  function fireAnim() {
+    const s = document.getElementById('stethoscope');
+    const r = document.getElementById('heartRipple');
+    s.classList.remove('beat');
+    void s.offsetWidth;
+    s.classList.add('beat');
+    r.classList.remove('fire');
+    void r.offsetWidth;
+    r.classList.add('fire');
+  }
 
   // ── BPMラベル ──
-  function getBPMLabel(bpm) {
-    if (bpm <= 55)       return { text: 'おやすみ中かな…', badge: 'ゆっくり', cls: 'slow' };
-    else if (bpm <= 75)  return { text: 'おちついてるね！', badge: 'ふつう', cls: '' };
-    else if (bpm <= 95)  return { text: 'げんきだね！', badge: 'はやめ', cls: '' };
-    else if (bpm <= 115) return { text: 'ドキドキしてる！', badge: 'はやい', cls: 'fast' };
-    else                 return { text: 'はしった？！', badge: 'すごくはやい', cls: 'fast' };
+  function getBPMInfo(bpm) {
+    if (bpm <= 55)       return { text:'おやすみ中かな…',  badge:'ゆっくり',    cls:'slow' };
+    else if (bpm <= 75)  return { text:'おちついてるね！', badge:'ふつう',      cls:''     };
+    else if (bpm <= 95)  return { text:'げんきだね！',     badge:'はやめ',      cls:''     };
+    else if (bpm <= 115) return { text:'ドキドキしてる！', badge:'はやい',      cls:'fast' };
+    else                 return { text:'はしった？！',     badge:'すごくはやい',cls:'fast' };
   }
 
   // ── 心拍スタート ──
   function startBeating() {
     if (isBeating) return;
-    isBeating = true;
+    isBeating  = true;
+    currentBPM = Math.floor(Math.random() * 91) + 40; // 40〜130
 
-    // ランダムBPM（40〜130）
-    currentBPM = Math.floor(Math.random() * 91) + 40;
-
-    const bpmEl    = document.getElementById('bpmNum');
-    const statusEl = document.getElementById('statusText');
-    const badgeEl  = document.getElementById('statusBadge');
-    const info     = getBPMLabel(currentBPM);
-
-    bpmEl.textContent    = currentBPM;
-    bpmEl.className      = 'bpm-num ' + info.cls;
-    statusEl.textContent = info.text;
-    badgeEl.textContent  = info.badge;
-    badgeEl.className    = 'status-badge ' + info.cls;
+    const info = getBPMInfo(currentBPM);
+    document.getElementById('bpmNum').textContent    = currentBPM;
+    document.getElementById('bpmNum').className      = 'bpm-num ' + info.cls;
+    document.getElementById('statusText').textContent = info.text;
+    document.getElementById('statusBadge').textContent = info.badge;
+    document.getElementById('statusBadge').className   = 'status-badge ' + info.cls;
 
     const interval = Math.round(60000 / currentBPM);
 
     function beat() {
       playHeartbeat();
-      fireHeartAnim();
+      fireAnim();
       queueEcgBeat();
     }
-
-    beat(); // 即座に1回
-    beatInterval = setInterval(beat, interval);
+    beat();
+    beatTimer = setInterval(beat, interval);
   }
 
   // ── 心拍ストップ ──
   function stopBeating() {
     if (!isBeating) return;
     isBeating = false;
-    clearInterval(beatInterval);
-    beatInterval = null;
-
-    document.getElementById('bpmNum').textContent    = '--';
-    document.getElementById('bpmNum').className      = 'bpm-num';
-    document.getElementById('statusText').textContent = '聴診器をあててください';
+    clearInterval(beatTimer);
+    beatTimer = null;
+    document.getElementById('bpmNum').textContent      = '--';
+    document.getElementById('bpmNum').className        = 'bpm-num';
+    document.getElementById('statusText').textContent  = '聴診器をあててください';
     document.getElementById('statusBadge').textContent = '待機中';
     document.getElementById('statusBadge').className   = 'status-badge idle';
     ecgQueue = [];
   }
 
-  // ── カメラ起動（外カメラ）──
-  async function startCamera() {
+  // ── カメラ起動ボタン ── AudioContextはここで初期化
+  async function handleStart() {
+    // ① まずAudioContext初期化（ユーザー操作中に！）
+    ensureAudio();
+
+    const btn = document.getElementById('startBtn');
+    btn.textContent = '🔄 起動中...';
+    btn.disabled    = true;
+
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: { exact: 'environment' }, width:320, height:240 }
-      });
+      // ② 外カメラを試みる
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { exact: 'environment' } }
+        });
+      } catch(e) {
+        // 外カメラ失敗 → デフォルトで再試行
+        stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      }
+
       const video = document.getElementById('bgVideo');
       video.srcObject = stream;
-      document.getElementById('startBtn').textContent  = '✅ カメラ起動中';
-      document.getElementById('startBtn').disabled     = true;
-      video.addEventListener('play', startDetection);
-    } catch(e) {
-      // 外カメラ指定失敗時はデフォルトカメラで再試行
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-        const video = document.getElementById('bgVideo');
-        video.srcObject = stream;
-        document.getElementById('startBtn').textContent = '✅ カメラ起動中';
-        document.getElementById('startBtn').disabled    = true;
-        video.addEventListener('play', startDetection);
-      } catch(e2) {
-        alert('カメラの許可をしてください');
-      }
+
+      // ③ play()を明示的に呼ぶ（iOS対策）
+      await video.play();
+
+      cameraReady = true;
+      btn.textContent = '✅ カメラ起動中';
+      btn.classList.add('running');
+
+      startDetection(video);
+
+    } catch(err) {
+      btn.textContent = '📷 カメラを起動する';
+      btn.disabled    = false;
+      alert('カメラの許可をしてください');
     }
   }
 
   // ── 明るさ検知 ──
-  function startDetection() {
-    const video  = document.getElementById('bgVideo');
+  function startDetection(video) {
     const canvas = document.getElementById('diffCanvas');
     const ctx    = canvas.getContext('2d');
-    canvas.width = 80; canvas.height = 60;
+    canvas.width  = 80;
+    canvas.height = 60;
 
-    const DARK_THRESHOLD   = 40;
-    const BRIGHT_THRESHOLD = 65;
+    const DARK_TH   = 40;
+    const BRIGHT_TH = 65;
 
     function detect() {
-      if (video.paused || video.ended) { requestAnimationFrame(detect); return; }
-      ctx.drawImage(video, 0, 0, 80, 60);
-      const frame = ctx.getImageData(0, 0, 80, 60);
-      const data  = frame.data;
+      if (video.paused || video.ended) {
+        requestAnimationFrame(detect);
+        return;
+      }
 
-      let sum = 0;
+      try {
+        ctx.drawImage(video, 0, 0, 80, 60);
+      } catch(e) {
+        requestAnimationFrame(detect);
+        return;
+      }
+
+      const data       = ctx.getImageData(0, 0, 80, 60).data;
+      let sum          = 0;
       for (let i = 0; i < data.length; i += 4) {
         sum += data[i]*0.299 + data[i+1]*0.587 + data[i+2]*0.114;
       }
       const brightness = sum / (data.length / 4);
-      const pct = Math.min(100, (brightness / 255) * 100);
+      const pct        = Math.min(100, (brightness / 255) * 100);
 
-      // センサーバー更新
       document.getElementById('sensorFill').style.width = pct + '%';
-      const darkInd = document.getElementById('darkIndicator');
 
-      if (!isDark && brightness < DARK_THRESHOLD) {
+      if (!isDark && brightness < DARK_TH) {
         isDark = true;
-        darkInd.classList.add('active');
+        document.getElementById('darkDot').classList.add('active');
         startBeating();
       }
-      if (isDark && brightness > BRIGHT_THRESHOLD) {
+      if (isDark && brightness > BRIGHT_TH) {
         isDark = false;
-        darkInd.classList.remove('active');
+        document.getElementById('darkDot').classList.remove('active');
         stopBeating();
       }
 
       requestAnimationFrame(detect);
     }
+
     detect();
   }
 
-  // ECG描画開始
+  // ── 起動 ──
   window.addEventListener('load', () => {
     initEcg();
     drawEcg();
+    startEcgTick();
   });
 </script>
 </body>
